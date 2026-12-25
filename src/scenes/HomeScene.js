@@ -392,7 +392,7 @@ export class HomeScene extends Phaser.Scene {
 
   createCreatorBadge() {
     const entries = [
-      { label: 'VIBECODED BY SHUBHAM', colour: COLOURS.cyan, hex: '#22d3ee' },
+      { label: 'designed by Shilpa 🙂‍↔️', colour: COLOURS.cyan, hex: '#22d3ee' },
       { label: 'BUILT WITH CHAOS', colour: COLOURS.purple, hex: '#a78bfa' },
       { label: `${ALL_MUTATIONS.length} MUTATIONS // 0 MERCY`, colour: COLOURS.danger, hex: '#ff416c' },
       { label: 'SURVIVE THE PROTOCOL', colour: COLOURS.success, hex: '#35f2a6' },
@@ -436,7 +436,7 @@ export class HomeScene extends Phaser.Scene {
       letterSpacing: 2
     }).setOrigin(0.5).setAlpha(0);
 
-    const creditText = this.add.text(480, 684, 'VIBECODED BY SHUBHAM', {
+    const creditText = this.add.text(480, 684, 'designed by Shilpa 🙂‍↔️', {
       fontFamily: 'monospace',
       fontSize: '9px',
       fontStyle: 'bold',

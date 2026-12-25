@@ -8,7 +8,7 @@ test('game shell fills the viewport and exposes browser fullscreen controls', ()
   const html = read('index.html'), css = read('src/styles/main.css'), config = read('src/gameConfig.js'), home = read('src/scenes/HomeScene.js');
   assert.ok(html.includes('id="fullscreen-toggle"'));
   assert.ok(html.includes('requestFullscreen') && html.includes('exitFullscreen'));
-  assert.ok(home.includes('VIBECODED BY SHUBHAM'));
+  assert.ok(home.includes('designed by Shilpa 🙂‍↔️'));
   assert.ok(home.includes('this.add.text(480, 684'));
   assert.equal(html.includes('brand-footer'), false);
   assert.equal(css.includes('.brand-footer'), false);
