@@ -420,29 +420,43 @@ export class HomeScene extends Phaser.Scene {
 
     const statusDot = this.add.circle(cx - 104, cy, 3, COLOURS.cyan, 0.9);
 
+    const emojiFontFamily = 'monospace, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+    const spacingFor = (label) => (/[^\x00-\x7F]/.test(label) ? 0 : 2);
+    const initialSpacing = spacingFor(entries[0].label);
+
     const ghostCyan = this.add.text(cx + 6, cy, entries[0].label, {
-      fontFamily: 'monospace',
-      fontSize: '9px',
+      fontFamily: emojiFontFamily,
+      fontSize: '10px',
       fontStyle: 'bold',
       color: '#22d3ee',
-      letterSpacing: 2
+      letterSpacing: initialSpacing,
+      padding: { top: 4, bottom: 4, left: 2, right: 2 }
     }).setOrigin(0.5).setAlpha(0);
 
     const ghostRed = this.add.text(cx + 6, cy, entries[0].label, {
-      fontFamily: 'monospace',
-      fontSize: '9px',
+      fontFamily: emojiFontFamily,
+      fontSize: '10px',
       fontStyle: 'bold',
       color: '#ff416c',
-      letterSpacing: 2
+      letterSpacing: initialSpacing,
+      padding: { top: 4, bottom: 4, left: 2, right: 2 }
     }).setOrigin(0.5).setAlpha(0);
 
     const creditText = this.add.text(480, 684, 'designed by Shilpa 🙂‍↔️', {
-      fontFamily: 'monospace',
-      fontSize: '9px',
+      fontFamily: emojiFontFamily,
+      fontSize: '10px',
       fontStyle: 'bold',
       color: '#c7cada',
-      letterSpacing: 2
+      letterSpacing: initialSpacing,
+      padding: { top: 4, bottom: 4, left: 2, right: 2 }
     }).setOrigin(0.5).setX(cx + 6).setAlpha(0.92);
+
+    const syncSpacing = (label) => {
+      const spacing = spacingFor(label);
+      creditText.setStyle({ letterSpacing: spacing });
+      ghostCyan.setStyle({ letterSpacing: spacing });
+      ghostRed.setStyle({ letterSpacing: spacing });
+    };
 
     const syncLayout = () => {
       const targetWidth = Math.max(248, Math.ceil((creditText.width ?? 180) + 50));
@@ -528,6 +542,7 @@ export class HomeScene extends Phaser.Scene {
       pointer?.event?.stopPropagation?.();
       index = (index + 1) % entries.length;
       const next = entries[index];
+      syncSpacing(next.label);
       creditText.setText(next.label);
       ghostCyan.setText(next.label);
       ghostRed.setText(next.label);
