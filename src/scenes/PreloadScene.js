@@ -65,6 +65,33 @@ export class PreloadScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
 
+    const creditY = this.scale.height - 86;
+    const creditLineLeft = this.add
+      .rectangle(centreX - 134, creditY, 44, 1, COLOURS.purple, 0.5)
+      .setAlpha(0);
+    const creditLineRight = this.add
+      .rectangle(centreX + 134, creditY, 44, 1, COLOURS.purple, 0.5)
+      .setAlpha(0);
+    const creditText = this.add
+      .text(centreX, creditY, 'designed by Shilpa', {
+        fontFamily: 'monospace',
+        fontSize: '13px',
+        fontStyle: 'bold',
+        color: '#c7cada',
+        letterSpacing: 2
+      })
+      .setOrigin(0.5)
+      .setAlpha(0);
+
+    this.tweens.add({
+      targets: [creditText, creditLineLeft, creditLineRight],
+      alpha: 0.94,
+      y: creditY - 6,
+      duration: 520,
+      delay: 180,
+      ease: 'Cubic.easeOut'
+    });
+
     const progress = { value: 0 };
     const statusSteps = [
       'CALIBRATING MUTATION MATRIX',
@@ -75,14 +102,14 @@ export class PreloadScene extends Phaser.Scene {
     this.tweens.add({
       targets: fill,
       scaleX: 1,
-      duration: 860,
+      duration: 1800,
       ease: 'Cubic.easeInOut'
     });
 
     this.tweens.add({
       targets: progress,
       value: 100,
-      duration: 860,
+      duration: 1800,
       ease: 'Cubic.easeInOut',
       onUpdate: () => {
         const pct = Math.round(progress.value);
